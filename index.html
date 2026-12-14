@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원마 출판미디어</title>
+<meta name="description" content="소설가 남킹이 차리는 출판사 원마 출판미디어. 2027년 3월에 문을 엽니다.">
+<meta name="theme-color" content="#14315e">
+<meta property="og:title" content="원마 출판미디어">
+<meta property="og:description" content="2027년 3월에 문을 엽니다.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="logo/mark-navy.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 가기</a>
+
+<header class="spine">
+  <a class="spine-mark" href="#top" aria-label="원마 출판미디어 첫 화면">
+    <img src="logo/mark-white.svg" width="52" height="45" alt="">
+  </a>
+  <span class="spine-title">원마 출판미디어</span>
+  <nav aria-label="차례">
+    <a href="#house">출판사</a>
+    <a href="#books">책</a>
+    <a href="#publisher">대표</a>
+    <a href="#submit">투고</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="title-page" id="top">
+  <div class="title-text">
+    <h1>2027년 3월,<br>원마가 문을 엽니다</h1>
+    <p>소설가 남킹이 차리는 출판사입니다.</p>
+  </div>
+  <svg class="drawn" viewBox="150 95 700 600" role="img" aria-label="원마 출판미디어 표지: 펼친 책 안에 W">
+    <path pathLength="1" d="M200,170 C320,150 430,190 500,265 C570,190 680,150 800,170"/>
+    <path pathLength="1" d="M200,255 C320,235 430,275 500,350 C570,275 680,235 800,255"/>
+    <path pathLength="1" d="M200,255 L200,640"/>
+    <path pathLength="1" d="M800,255 L800,640"/>
+    <path pathLength="1" d="M305,385 L400,620 L500,450 L600,620 L695,385"/>
+  </svg>
+</section>
+
+<section class="chapter" id="house">
+  <h2>출판사</h2>
+  <div class="body">
+    <p class="large">원마 출판미디어는 2027년 3월에 문을 여는 독립출판사입니다. 지금은 개업을 준비하고 있습니다.</p>
+    <p>표지로 쓰는 그림은 펼친 책입니다. 책의 윤곽이 M이고 그 안에 W를 넣었습니다. 영문 이름 Won Mar의 두 머리글자입니다.</p>
+    <dl>
+      <div><dt>이름</dt><dd>원마 출판미디어</dd></div>
+      <div><dt>영문 이름</dt><dd>Won Mar</dd></div>
+      <div><dt>대표</dt><dd>남원정(필명 남킹)</dd></div>
+      <div><dt>개업</dt><dd>2027년 3월 예정</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter books" id="books">
+  <h2>책</h2>
+  <div class="body">
+    <p class="large">원마에서 낸 책은 아직 없습니다.</p>
+    <p>대표 남킹이 다른 출판사에서 낸 책 다섯 권을 먼저 꽂아 둡니다. <span class="js-only">책등을 누르면 첫 문장이 보입니다.</span></p>
+  </div>
+
+  <div class="library">
+    <div class="shelf" role="tablist" aria-label="남킹의 책">
+      <button role="tab" id="t1" aria-controls="b1" aria-selected="true" class="s1"><span class="name">주얼리의 나라</span><span class="house">청년정신</span></button>
+      <button role="tab" id="t2" aria-controls="b2" aria-selected="false" class="s2" tabindex="-1"><span class="name">바티칸의 최종병기</span><span class="house">서랍의 날씨</span></button>
+      <button role="tab" id="t3" aria-controls="b3" aria-selected="false" class="s3" tabindex="-1"><span class="name">미지행성 코드네임 마르4469b</span><span class="house">서랍의 날씨</span></button>
+      <button role="tab" id="t4" aria-controls="b4" aria-selected="false" class="s4" tabindex="-1"><span class="name">슬픈 예감은 틀리지 않는다</span><span class="house">렛츠북</span></button>
+      <button role="tab" id="t5" aria-controls="b5" aria-selected="false" class="s5" tabindex="-1"><span class="name">그리움에 관하여</span><span class="house">렛츠북</span></button>
+    </div>
+
+    <div class="pages">
+      <article role="tabpanel" id="b1" aria-labelledby="t1">
+        <blockquote>권력은 거울과 같다. 그것은 한 사람의 가장 깊은 욕망을 비추고, 감춰진 야망을 증폭시킨다.</blockquote>
+        <p class="source">서문의 첫 문장</p>
+        <h3>주얼리의 나라</h3>
+        <p class="imprint">장편소설, 청년정신, 2025년</p>
+      </article>
+      <article role="tabpanel" id="b2" aria-labelledby="t2">
+        <blockquote>아주 오래전, 유럽 변방의 어느 조용한 시골에 파벨이라는 80대 노인이 살고 있었다.</blockquote>
+        <p class="source">첫 문장</p>
+        <h3>바티칸의 최종병기</h3>
+        <p class="imprint">장편소설, 서랍의 날씨, 2025년</p>
+      </article>
+      <article role="tabpanel" id="b3" aria-labelledby="t3">
+        <blockquote>가느다란, 그러나 집요한 전자음이 의식의 가장자리를 파고들었다.</blockquote>
+        <p class="source">첫 문장</p>
+        <h3>미지행성 코드네임 마르4469b</h3>
+        <p class="imprint">장편소설, 서랍의 날씨, 2024년</p>
+      </article>
+      <article role="tabpanel" id="b4" aria-labelledby="t4">
+        <blockquote>“다시 만나지 않았으면 좋겠네요.” 여자는 작별을 고했다.</blockquote>
+        <p class="source">「다시 만나지 않기를」의 첫 문장</p>
+        <h3>슬픈 예감은 틀리지 않는다</h3>
+        <p class="imprint">단편소설집, 렛츠북, 2019년</p>
+      </article>
+      <article role="tabpanel" id="b5" aria-labelledby="t5">
+        <blockquote>인생을 마무리할 시점이 되자, 변한 것 중 하나는, 흥미로운 일이 그다지 없다는 게다.</blockquote>
+        <p class="source">표제작의 첫 문장</p>
+        <h3>그리움에 관하여</h3>
+        <p class="imprint">단편소설집, 렛츠북, 2019년</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="publisher">
+  <h2>대표</h2>
+  <div class="body">
+    <p class="large">남킹은 1964년 부산에서 태어난 소설가입니다.</p>
+    <p>서른 해 동안 커피를 연구하고 프로그램을 짰고, 은퇴한 뒤에 전업 작가가 되었습니다. 첫 책은 2019년에 낸 《그리움에 관하여》입니다. 문장을 해체하는 실험적인 소설을 쓰는가 하면, 첩보와 연애담이 뒤섞인 SF 같은 통속적인 이야기도 씁니다. 작품의 바탕에는 쇼펜하우어와 불교 철학에서 받은 허무의 감각이 있습니다.</p>
+    <table>
+      <caption>근래에 받은 상</caption>
+      <tbody>
+        <tr><th scope="row">2026</th><td>제27회 도산안창호 글짓기 공모 대상</td></tr>
+        <tr><th scope="row">2026</th><td>제3회 무안문학상 소설상</td></tr>
+        <tr><th scope="row">2026</th><td>제1회 고운숨결문학상 우수상</td></tr>
+        <tr><th scope="row">2025</th><td>제12회 경북일보 청송객주문학대전 단편소설 은상</td></tr>
+      </tbody>
+    </table>
+    <p><a href="https://namwonjeong.github.io/">남킹의 작가 페이지에서 더 보기</a></p>
+  </div>
+</section>
+
+<section class="chapter" id="submit">
+  <h2>투고</h2>
+  <div class="body">
+    <p class="large">원고를 받는 방법은 아직 정하지 않았습니다.</p>
+    <p>정해지면 어떤 원고를 어디로 보내면 되는지 이 자리에 적겠습니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <img src="logo/mark-white.svg" width="70" height="60" alt="">
+  <dl>
+    <div><dt>펴낸곳</dt><dd>원마 출판미디어 (Won Mar)</dd></div>
+    <div><dt>펴낸이</dt><dd>남원정</dd></div>
+    <div><dt>개업 예정</dt><dd>2027년 3월</dd></div>
+    <div><dt>바깥 주소</dt><dd><a href="https://linktr.ee/namking">linktr.ee/namking</a></dd></div>
+  </dl>
+  <p>© 2026 원마 출판미디어</p>
+</footer>
+
+<script src="shelf.js"></script>
+</body>
+</html>

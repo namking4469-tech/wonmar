@@ -1,0 +1,167 @@
+:root{
+  --paper:#f7f8f8;
+  --white:#fff;
+  --ink:#181b21;
+  --navy:#14315e;
+  --slate:#5b6577;
+  --rule:#d3d9e2;
+  --rail:104px;
+  --pad:clamp(24px,6vw,104px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font:400 17px/1.95 "Gowun Batang","Noto Serif KR",serif;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy);text-underline-offset:5px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+.spine :focus-visible,.colophon :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-9999px;background:var(--white);padding:8px 16px;z-index:30}
+.skip:focus{left:calc(var(--rail) + 16px);top:12px}
+
+/* 책등 */
+.spine{
+  position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:20;
+  background:var(--navy);color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:36px;
+  padding:30px 0 34px;
+  box-shadow:inset -10px 0 14px -12px rgba(0,0,0,.6);
+}
+.spine-mark img{display:block}
+.spine-title{writing-mode:vertical-rl;font-size:19px;letter-spacing:.24em;font-weight:700}
+.spine nav{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:26px}
+.spine nav a{
+  writing-mode:vertical-rl;color:#c9d3e6;text-decoration:none;
+  font-size:15px;letter-spacing:.18em;padding:2px 6px;
+  border-right:1px solid transparent;
+}
+.spine nav a:hover{color:#fff;border-right-color:#fff}
+
+main,.colophon{margin-left:var(--rail)}
+
+/* 속표지 */
+.title-page{
+  min-height:100svh;padding:var(--pad);
+  display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);
+  align-items:end;gap:var(--pad);
+  border-bottom:1px solid var(--rule);
+}
+.title-text h1{
+  font-weight:400;color:var(--navy);
+  font-size:clamp(34px,4.6vw,70px);line-height:1.38;letter-spacing:-.02em;
+}
+.title-text p{margin-top:30px;font-size:19px;color:var(--slate)}
+.drawn{
+  width:100%;max-width:520px;justify-self:end;align-self:center;
+  fill:none;stroke:var(--navy);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;
+}
+.drawn path{stroke-dasharray:1 1.1;stroke-dashoffset:0;animation:draw 1.5s cubic-bezier(.6,0,.3,1) both}
+.drawn path:nth-child(1){animation-delay:.2s}
+.drawn path:nth-child(2){animation-delay:.4s}
+.drawn path:nth-child(3),.drawn path:nth-child(4){animation-delay:.9s}
+.drawn path:nth-child(5){animation-delay:1.5s}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
+
+/* 장 */
+.chapter{
+  display:grid;grid-template-columns:minmax(120px,3fr) minmax(0,8fr);
+  column-gap:var(--pad);
+  padding:clamp(72px,11vw,150px) var(--pad);
+  border-bottom:1px solid var(--rule);
+}
+h2{font-weight:700;font-size:21px;color:var(--navy);line-height:2.3}
+.body{max-width:38em}
+.body>*+*{margin-top:28px}
+.large{font-size:clamp(23px,2.5vw,32px);line-height:1.65;letter-spacing:-.01em}
+
+dl>div{display:grid;grid-template-columns:7em 1fr;column-gap:20px;padding:12px 0}
+.body dl{margin-top:52px;border-top:1px solid var(--navy)}
+.body dl>div{border-bottom:1px solid var(--rule)}
+dt{color:var(--slate)}
+
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:52px}
+caption{text-align:left;color:var(--slate);padding-bottom:10px;border-bottom:1px solid var(--navy)}
+th,td{padding:12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-weight:400}
+th{width:7em;color:var(--slate);font-variant-numeric:tabular-nums}
+
+/* 서가 */
+.books{background:var(--white)}
+.library{grid-column:1 / -1;margin-top:64px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--pad);align-items:end}
+.shelf{display:flex;align-items:flex-end;gap:5px;padding:14px 14px 0;border-bottom:9px solid var(--ink)}
+.shelf button{
+  width:64px;height:380px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:26px 0 18px;border:1px solid transparent;
+  font-family:inherit;writing-mode:horizontal-tb;
+  transition:transform .28s cubic-bezier(.3,.7,.3,1);
+}
+.shelf .name,.shelf .house{writing-mode:vertical-rl;white-space:nowrap}
+.shelf .name{font-size:18px;font-weight:700;letter-spacing:.04em}
+.shelf .house{font-size:12px;letter-spacing:.08em}
+.shelf .s1{background:var(--navy);color:#fff;height:400px;width:70px}
+.shelf .s2{background:var(--ink);color:#fff;height:384px}
+.shelf .s3{background:#dfe4ec;color:var(--navy);height:412px;width:60px}
+.shelf .s3 .name{font-size:16px}
+.shelf .s4{background:#4a5a7a;color:#fff;height:366px;width:58px}
+.shelf .s5{background:var(--paper);color:var(--ink);border-color:var(--ink);height:372px;width:60px}
+.shelf button:hover{transform:translateY(-6px)}
+.shelf button[aria-selected="true"]{transform:translateY(-14px)}
+
+.pages{min-height:400px;display:flex;flex-direction:column;justify-content:flex-end}
+.pages article{max-width:28em}
+.js .pages article[hidden]{display:none}
+html:not(.js) .pages article{margin-bottom:56px}
+.js-only{display:none}
+.js .js-only{display:inline}
+blockquote{font-size:clamp(22px,2.4vw,31px);line-height:1.8}
+.source{margin-top:14px;font-size:14px;color:var(--slate)}
+.pages h3{margin-top:46px;padding-top:18px;border-top:1px solid var(--navy);font-size:19px;color:var(--navy)}
+.imprint{font-size:15px;color:var(--slate)}
+
+/* 판권면 */
+.colophon{background:var(--navy);color:#fff;padding:clamp(64px,9vw,120px) var(--pad) 48px}
+.colophon img{display:block;margin-bottom:40px}
+.colophon dl{max-width:32em;border-top:1px solid #54699a}
+.colophon dl>div{border-bottom:1px solid #54699a}
+.colophon dt{color:#b7c3db}
+.colophon a{color:#fff}
+.colophon p{margin-top:40px;font-size:14px;color:#b7c3db}
+
+@media (max-width:1100px){
+  .library{grid-template-columns:1fr;justify-items:start;gap:44px}
+  .pages{min-height:330px;justify-content:flex-start}
+}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .spine{
+    position:sticky;top:0;inset:auto;width:auto;height:60px;
+    flex-direction:row;gap:12px;padding:0 16px;box-shadow:none;
+  }
+  .spine-mark img{width:34px;height:auto}
+  .spine-title{display:none}
+  .spine nav{margin:0 0 0 auto;flex-direction:row;gap:6px}
+  .spine nav a{writing-mode:horizontal-tb;letter-spacing:0;border:0;padding:8px 7px}
+  main,.colophon{margin-left:0}
+  .skip:focus{left:8px}
+  section[id]{scroll-margin-top:60px}
+  .title-page{min-height:calc(100svh - 60px);grid-template-columns:1fr;align-content:space-between;padding:40px 24px}
+  .drawn{max-width:330px;justify-self:center;margin-top:20px}
+  .chapter{grid-template-columns:1fr;row-gap:20px}
+  .library{margin-top:44px}
+  .shelf{width:100%;justify-content:center;gap:4px;padding-inline:0}
+  .shelf button{flex:0 1 58px;transform-origin:bottom}
+  .shelf .s1{height:340px}.shelf .s2{height:326px}.shelf .s3{height:352px}.shelf .s4{height:312px}.shelf .s5{height:318px}
+  .shelf .name{font-size:15px;letter-spacing:0}
+  .shelf .s3 .name{font-size:14px}
+  .shelf .house{font-size:11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .drawn path{animation:none}
+  .shelf button{transition:none}
+}
