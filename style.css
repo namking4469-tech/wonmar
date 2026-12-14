@@ -40,6 +40,12 @@ a{color:var(--navy);text-underline-offset:5px;text-decoration-thickness:1px}
 }
 .spine nav a:hover{color:#fff;border-right-color:#fff}
 
+.lang{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-10px;padding-top:14px;border-top:1px solid #54699a}
+.lang a{color:#c9d3e6;text-decoration:none;font-size:13px;line-height:1.6;padding:0 4px;border-bottom:1px solid transparent}
+.lang a[aria-current]{color:#fff;border-bottom-color:#fff}
+.lang a:hover{color:#fff}
+html:not([lang="ko"]) body{font-family:"EB Garamond","Gowun Batang",serif;font-size:19px;line-height:1.75;word-break:normal}
+
 main,.colophon{margin-left:var(--rail)}
 
 /* 속표지 */
@@ -145,6 +151,11 @@ blockquote{font-size:clamp(22px,2.4vw,31px);line-height:1.8}
   .spine-title{display:none}
   .spine nav{margin:0 0 0 auto;flex-direction:row;gap:6px}
   .spine nav a{writing-mode:horizontal-tb;letter-spacing:0;border:0;padding:8px 7px}
+  .lang{flex-direction:row;gap:2px;margin:0;padding:0 0 0 8px;border:0;border-left:1px solid #54699a}
+  html:not([lang="ko"]) .spine{height:auto;flex-wrap:wrap;row-gap:0;padding:10px 16px 4px}
+  html:not([lang="ko"]) .lang{margin-left:auto;border:0}
+  html:not([lang="ko"]) .spine nav{order:3;width:100%;margin:0;justify-content:space-between}
+  html:not([lang="ko"]) section[id]{scroll-margin-top:96px}
   main,.colophon{margin-left:0}
   .skip:focus{left:8px}
   section[id]{scroll-margin-top:60px}
@@ -158,6 +169,12 @@ blockquote{font-size:clamp(22px,2.4vw,31px);line-height:1.8}
   .shelf .name{font-size:15px;letter-spacing:0}
   .shelf .s3 .name{font-size:14px}
   .shelf .house{font-size:11px}
+}
+
+@media (min-width:761px) and (max-height:860px){
+  .spine{gap:20px;padding:18px 0 20px}
+  .spine nav{gap:14px}
+  html:not([lang="ko"]) .spine-title{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
