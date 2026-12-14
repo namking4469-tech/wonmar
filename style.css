@@ -79,7 +79,7 @@ main,.colophon{margin-left:var(--rail)}
   padding:clamp(72px,11vw,150px) var(--pad);
   border-bottom:1px solid var(--rule);
 }
-h2{font-weight:700;font-size:21px;color:var(--navy);line-height:2.3}
+h2,.stores h1{font-weight:700;font-size:21px;color:var(--navy);line-height:2.3}
 .body{max-width:38em}
 .body>*+*{margin-top:28px}
 .large{font-size:clamp(23px,2.5vw,32px);line-height:1.65;letter-spacing:-.01em}
@@ -178,6 +178,19 @@ blockquote{font-size:clamp(22px,2.4vw,31px);line-height:1.8}
   .spine-title{display:none}
 }
 
+/* store list */
+.stores{padding-block:clamp(48px,7vw,90px)}
+.stores .body dl{margin-top:0}
+.stores dl>div{grid-template-columns:12em 1fr}
+.stores dt a{color:var(--navy);text-underline-offset:4px}
+.stores cite{font-style:italic}
+.spine nav a[aria-current]{color:#fff;border-right-color:#fff}
+@media (max-width:760px){
+  .spine nav{flex-wrap:wrap}
+  .spine nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+  .stores dl>div{grid-template-columns:1fr;row-gap:4px}
+  html:not([lang="ko"]) section[id]{scroll-margin-top:142px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .drawn path{animation:none}
